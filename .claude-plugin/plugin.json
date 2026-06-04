@@ -1,0 +1,10 @@
+{
+  "name": "google-verification-checker",
+  "version": "0.1.0",
+  "description": "Audit a web app's site, OAuth config, and demo video against Google's OAuth verification requirements and get a submission-ready pass/fail report.",
+  "author": {"name": "ROSCODE TECH", "url": "https://roscodetech.com", "email": "roscoe@roscodetech.com"},
+  "homepage": "https://github.com/roscodetech/google-verification-checker",
+  "repository": "https://github.com/roscodetech/google-verification-checker",
+  "license": "MIT",
+  "keywords": ["claude-code", "skill", "google", "oauth", "verification", "consent-screen", "privacy-policy", "compliance"]
+}

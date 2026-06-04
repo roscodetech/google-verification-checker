@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "google-verification-checker",
+  "description": "Check a web app against Google's OAuth verification requirements before you submit.",
+  "owner": {"name": "ROSCODE TECH", "email": "roscoe@roscodetech.com", "url": "https://roscodetech.com"},
+  "metadata": {"description": "A Claude Code plugin that audits a site + OAuth config + demo video against Google OAuth verification requirements."},
+  "plugins": [{
+    "name": "google-verification-checker",
+    "source": "./",
+    "description": "Takes an app URL plus its OAuth details (requested scopes, demo-video URL, project ID, app name), crawls the site, classifies scopes, watches the demo video, and reports pass/fail against every Google OAuth verification requirement with a prioritized fix list.",
+    "version": "0.1.0",
+    "author": {"name": "ROSCODE TECH", "email": "roscoe@roscodetech.com", "url": "https://roscodetech.com"},
+    "homepage": "https://github.com/roscodetech/google-verification-checker",
+    "repository": "https://github.com/roscodetech/google-verification-checker",
+    "license": "MIT",
+    "keywords": ["google", "oauth", "verification", "consent-screen", "compliance"],
+    "category": "developer-tools",
+    "tags": ["google", "oauth", "verification", "compliance"],
+    "strict": false
+  }]
+}
