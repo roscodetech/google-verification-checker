@@ -103,37 +103,41 @@ Machine-readable structured verdict:
 
 ```json
 {
-  "url": "https://gettaily.app",
-  "app_name": "Taily",
-  "project_id": "taily-60f4a",
-  "timestamp": "2026-06-04T12:34:56Z",
-  "verdicts": [
+  "app": {
+    "url": "https://gettaily.app",
+    "app_name": "Taily",
+    "project_id": "taily-60f4a",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.readonly",
+      "openid"
+    ]
+  },
+  "overall": "NOT READY",
+  "counts": { "PASS": 8, "FAIL": 1, "WARN": 2, "MANUAL": 2, "N/A": 1 },
+  "results": [
     {
       "requirement": "App Homepage",
       "verdict": "PASS",
-      "message": "Homepage is live, HTTPS, and reachable.",
-      "evidence": { "status_code": 200, "https": true },
-      "needs_judgment": false
-    },
-    {
-      "requirement": "Demo Video",
-      "verdict": "MANUAL",
-      "message": "Video downloaded; keyframes extracted; whisper not available for transcript.",
-      "evidence": { "video_url": "...", "frame_count": 24 },
+      "message": "Homepage is live over HTTPS with visible content.",
+      "evidence": { "final_url": "https://gettaily.app/", "text_len": 812 },
       "needs_judgment": true
     }
   ],
-  "pass_count": 8,
-  "fail_count": 1,
-  "warn_count": 2,
-  "manual_count": 1,
-  "na_count": 0,
   "pending_judgment": [
     {
-      "requirement": "Demo Video",
-      "evidence": { "frames": ["frame_0.jpg", "frame_1.jpg"], ... }
+      "requirement": "App Homepage",
+      "verdict": "PASS",
+      "message": "Homepage is live over HTTPS with visible content.",
+      "evidence": { "final_url": "https://gettaily.app/", "text_len": 812 },
+      "needs_judgment": true
     }
-  ]
+  ],
+  "video": {
+    "ok": true,
+    "frames": ["output/20260604-123456/frames/frame-01.jpg"],
+    "transcript": "Welcome to Taily. Here we tap Sign in with Google...",
+    "message": "Downloaded and processed demo video."
+  }
 }
 ```
 
@@ -143,25 +147,30 @@ Raw gathered data (site crawl results, scope details, video metadata):
 
 ```json
 {
-  "url": "https://gettaily.app",
-  "crawl": {
-    "homepage": { "status": 200, "title": "Taily", "links": [...] },
-    "privacy_policy": { "status": 200, "url": "..." },
-    ...
+  "homepage": {
+    "final_url": "https://gettaily.app/",
+    "status": 200,
+    "html_len": 12345,
+    "discovered": {
+      "privacy": "https://gettaily.app/privacy",
+      "terms": "https://gettaily.app/terms"
+    }
   },
-  "scopes": {
-    "requested": ["https://www.googleapis.com/auth/calendar.readonly", ...],
-    "classification": ["sensitive", ...]
+  "privacy": {
+    "final_url": "https://gettaily.app/privacy",
+    "status": 200,
+    "html_len": 6789
   },
   "video": {
-    "url": "...",
-    "duration_seconds": 120,
-    "frame_count": 24,
-    "transcript_available": true,
-    "transcript": "Here's the demo..."
+    "ok": true,
+    "frames": ["output/20260604-123456/frames/frame-01.jpg"],
+    "transcript": "Welcome to Taily. Here we tap Sign in with Google...",
+    "message": "Downloaded and processed demo video."
   }
 }
 ```
+
+(`privacy` is `null` when no privacy page was discovered.)
 
 ### `verification-report.md`
 
@@ -175,7 +184,7 @@ Human-readable artifact (written by Claude). Example:
 
 ### Verdicts
 
-| Requirement | Status | Evidence | Fix |
+| Requirement | Status | Finding | Fix |
 |---|---|---|---|
 | App Homepage | ✓ PASS | Live, HTTPS, clearly describes the app | — |
 | Privacy Policy | ✗ FAIL | Missing deletion policy language | Add "Users may request data deletion via their Google Account settings" |
