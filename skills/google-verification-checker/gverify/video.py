@@ -39,9 +39,11 @@ def _extract_frames(video: Path, out: Path, max_frames: int) -> list[Path]:
 def _transcribe(video: Path, out: Path) -> str:
     audio = out / "audio.wav"
     _run(["ffmpeg", "-y", "-i", str(video), "-ar", "16000", "-ac", "1", str(audio)])
-    txt = out / "transcript.txt"
     _run(["whisper", str(audio), "--model", "small", "--output_format", "txt",
           "--output_dir", str(out)])
+    # whisper names its output after the input audio stem (audio.wav -> audio.txt),
+    # not "transcript.txt".
+    txt = out / f"{audio.stem}.txt"
     return txt.read_text(encoding="utf-8") if txt.exists() else ""
 
 
