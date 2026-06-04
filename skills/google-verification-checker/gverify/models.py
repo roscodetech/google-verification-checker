@@ -26,6 +26,7 @@ class Requirement(str, Enum):
     CASA = "CASA Security Assessment"
     DATA_PORTABILITY = "Data Portability Apps"
     AIML_DISCLOSURE = "AI/ML Training Disclosure"
+    SUPPORT_PAGES = "Supporting Pages"
 
 
 @dataclass(frozen=True)
