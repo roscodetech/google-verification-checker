@@ -1,0 +1,20 @@
+{
+  "openid": {"sensitivity": "non-sensitive"},
+  "email": {"sensitivity": "non-sensitive"},
+  "profile": {"sensitivity": "non-sensitive"},
+  "https://www.googleapis.com/auth/userinfo.email": {"sensitivity": "non-sensitive"},
+  "https://www.googleapis.com/auth/userinfo.profile": {"sensitivity": "non-sensitive"},
+  "https://www.googleapis.com/auth/calendar": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/calendar.readonly": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/calendar.events": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/calendar.events.readonly": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/contacts": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/contacts.readonly": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/drive.file": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/drive.metadata.readonly": {"sensitivity": "sensitive"},
+  "https://www.googleapis.com/auth/drive": {"sensitivity": "restricted"},
+  "https://www.googleapis.com/auth/drive.readonly": {"sensitivity": "restricted"},
+  "https://mail.google.com/": {"sensitivity": "restricted"},
+  "https://www.googleapis.com/auth/gmail.readonly": {"sensitivity": "restricted"},
+  "https://www.googleapis.com/auth/gmail.modify": {"sensitivity": "restricted"}
+}
